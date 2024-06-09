@@ -1,25 +1,20 @@
-FONT    ?= berkeley-mono-typeface.zip
-FONTDIR ?= $(HOME)/.local/share/fonts/BerkeleyMono
+FONTDIR ?= ~/.local/share/fonts
 
 .PHONY: all
-all: patched/.patched
+all: patch
+
+.PHONY: patch
+patch: out/.patched
 
 .PHONY: install
-install: all
-	trash -f $(FONTDIR)
-	cp -r patched $(FONTDIR)
+install: patch
+	mkdir -p $(FONTDIR)
+	for f in $$(ls out/fonts); do \
+		trash -f $(FONTDIR)/$$f; \
+		cp -r out/fonts/$$f $(FONTDIR)/$$f; \
+	done
 	fc-cache -rf
 
-patched/.patched: fonts/.unzip
-	rm -rf patched
-	mkdir -p patched
-	find fonts/ -name '*.ttf' -exec cp '{}' patched/ ';'
-	docker run --rm -v $(PWD)/fonts/berkeley-mono/TTF:/in:z -v $(PWD)/patched:/out:z nerdfonts/patcher --complete
-	docker run --rm -v $(PWD)/fonts/berkeley-mono/TTF:/in:z -v $(PWD)/patched:/out:z nerdfonts/patcher --complete --variable-width-glyphs
-	touch $@
-
-fonts/.unzip: $(FONT)
-	rm -rf fonts
-	mkdir -p fonts
-	(cd fonts; unzip ../$<)
+out/.patched: berkeley-mono-typeface.zip berkeley-mono-typeface-l.zip
+	bash patch.sh
 	touch $@
