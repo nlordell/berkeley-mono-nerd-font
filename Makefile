@@ -18,3 +18,7 @@ install: patch
 out/.patched: berkeley-mono-typeface.zip berkeley-mono-typeface-l.zip
 	bash patch.sh
 	touch $@
+
+.PHONY: clean
+clean:
+	rm -rf out/
