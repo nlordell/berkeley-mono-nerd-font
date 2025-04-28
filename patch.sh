@@ -14,8 +14,7 @@ for suffix in '' '-l'; do
 
 	mkdir -p "$dir"
 	unzip -j "$zip" \
-		'berkeley-mono/TTF/*.ttf' \
-		'berkeley-mono-variable/TTF/*.ttf' \
+		'*/TX-02-*/*.ttf' \
 		-d "$dir"
 done
 
@@ -29,15 +28,15 @@ patchfonts() {
 	src="$1"
 	suffix="$2"
 
-	for style in Regular Bold Italic BoldItalic; do
+	for style in $(ls "$src" | sed -n 's/^BerkeleyMono-\(.*\).ttf$/\1/p'); do
 		fontforge -script /nerd/font-patcher \
 			-out "fonts/BerkeleyMono${suffix}" \
-			--name "BerkeleyMono${suffix}-$style" \
+			--name "BerkeleyMono${suffix}-${style}" \
 			--complete \
 			"$src/BerkeleyMono-${style}.ttf" &
 		fontforge -script /nerd/font-patcher \
 			-out "fonts/BerkeleyMono${suffix}" \
-			--name "BerkeleyMono${suffix}P-$style" \
+			--name "BerkeleyMono${suffix}P-${style}" \
 			--complete --variable-width-glyphs \
 			"$src/BerkeleyMono-${style}.ttf" &
 	done
