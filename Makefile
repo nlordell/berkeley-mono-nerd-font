@@ -1,10 +1,10 @@
 FONTDIR ?= ~/.local/share/fonts
 
 .PHONY: all
-all: patch
+all: patch ;
 
 .PHONY: patch
-patch: out/.patched
+patch: out/.patched ;
 
 .PHONY: install
 install: patch
